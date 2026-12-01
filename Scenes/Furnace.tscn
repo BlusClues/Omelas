@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bly3h8u6sqjsn"]
+
+[ext_resource type="Texture2D" uid="uid://bf10paw46o00j" path="res://Art/Bricks_02-Sheet.png" id="1_cbrr4"]
+[ext_resource type="Script" uid="uid://cce8ybxwmti1v" path="res://Scripts/Furnace.gd" id="1_o3vwn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
+size = Vector2(32, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3vwn"]
+atlas = ExtResource("1_cbrr4")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtha4"]
+atlas = ExtResource("1_cbrr4")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehrue"]
+atlas = ExtResource("1_cbrr4")
+region = Rect2(0, 64, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otkyq"]
+atlas = ExtResource("1_cbrr4")
+region = Rect2(48, 64, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8u717"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3vwn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtha4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehrue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otkyq")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8u717"]
+size = Vector2(31, 16)
+
+[node name="Furnace" type="Node2D" unique_id=742946342]
+script = ExtResource("1_o3vwn")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1262899018]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1319620563]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_raosv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=500848405]
+sprite_frames = SubResource("SpriteFrames_8u717")
+animation = &"idle"
+frame_progress = 0.78737015
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1553949210]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1539086171]
+position = Vector2(0.5, 40)
+shape = SubResource("RectangleShape2D_8u717")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

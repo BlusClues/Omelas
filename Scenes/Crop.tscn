@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d4nb6sxegwxt2"]
+
+[ext_resource type="Script" uid="uid://c27bumlxae8ca" path="res://Scripts/Crop.gd" id="1_dmuak"]
+[ext_resource type="Texture2D" uid="uid://dmgfn6stitrjb" path="res://Art/WheatFull.png" id="2_qavp0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
+size = Vector2(12, 16)
+
+[node name="Crop" type="Node2D" unique_id=1619305142 groups=["crop"]]
+script = ExtResource("1_dmuak")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1126483727]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=656840229]
+texture = ExtResource("2_qavp0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=470136373]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_raosv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

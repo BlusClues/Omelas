@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://c087evjlom5pn"]
+
+[ext_resource type="Script" uid="uid://d3ff0a76fhvct" path="res://Scripts/HUD.gd" id="1_sd512"]
+[ext_resource type="Texture2D" uid="uid://fx5epd4h7k8b" path="res://Art/WheatHarvested.png" id="2_jo1ms"]
+[ext_resource type="Texture2D" uid="uid://c7q37a1eq01bf" path="res://Art/free_bread_bites_14.png" id="3_psnte"]
+
+[node name="HUD" type="Node2D" unique_id=1998048584]
+script = ExtResource("1_sd512")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1842386352]
+
+[node name="CropPanel" type="Panel" parent="CanvasLayer" unique_id=2078107863]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 48.0
+offset_right = -992.0
+offset_bottom = -552.0
+
+[node name="CropLabel" type="Label" parent="CanvasLayer/CropPanel" unique_id=1417988989]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = -40.0
+offset_bottom = 13.0
+theme_override_font_sizes/font_size = 56
+text = "10"
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/CropPanel" unique_id=367067903]
+position = Vector2(88, 24)
+scale = Vector2(3, 3)
+texture = ExtResource("2_jo1ms")
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=247442063]
+offset_left = 40.0
+offset_top = 104.0
+offset_right = 160.0
+offset_bottom = 152.0
+
+[node name="BreadLabel" type="Label" parent="CanvasLayer/Panel" unique_id=324693935]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+offset_right = -40.0
+offset_bottom = 13.0
+theme_override_font_sizes/font_size = 56
+text = "10"
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel" unique_id=1458245965]
+position = Vector2(88, 24)
+scale = Vector2(3, 3)
+texture = ExtResource("3_psnte")

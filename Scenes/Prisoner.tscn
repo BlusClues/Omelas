@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dr1jmdt48g08r"]
+
+[ext_resource type="Texture2D" uid="uid://bjox4s4s5waqf" path="res://Art/Characters/Prisoner/character.png" id="1_tgoma"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nm7tl"]
+atlas = ExtResource("1_tgoma")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kakw0"]
+atlas = ExtResource("1_tgoma")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_th777"]
+atlas = ExtResource("1_tgoma")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8u717"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nm7tl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kakw0")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_th777")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
+size = Vector2(20, 9)
+
+[node name="Prisoner" type="Node2D" unique_id=291158311]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1549465993]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1919740415]
+sprite_frames = SubResource("SpriteFrames_8u717")
+animation = &"fall"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1189023345]
+position = Vector2(-2, 11.5)
+shape = SubResource("RectangleShape2D_raosv")

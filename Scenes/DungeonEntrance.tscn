@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dl16t44gy0e84"]
+
+[ext_resource type="Script" uid="uid://d2p0byc0fre7m" path="res://Scripts/DungeonEntrance.gd" id="1_us62o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8u717"]
+size = Vector2(32, 32)
+
+[node name="DungeonEntrance" type="Node2D" unique_id=2125247630]
+script = ExtResource("1_us62o")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1677353198]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1814495503]
+position = Vector2(624, 256)
+shape = SubResource("RectangleShape2D_8u717")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
