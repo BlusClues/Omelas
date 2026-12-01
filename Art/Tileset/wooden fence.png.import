@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ntr330mx5542"
-path="res://.godot/imported/Walls.png-78e5416824299cb6edc08d71f83774e7.ctex"
+uid="uid://c781i6k8fft6t"
+path="res://.godot/imported/wooden fence.png-cb4ca17f4b7e7cdf3c207d713be91e33.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Walls.png"
-dest_files=["res://.godot/imported/Walls.png-78e5416824299cb6edc08d71f83774e7.ctex"]
+source_file="res://Art/Tileset/wooden fence.png"
+dest_files=["res://.godot/imported/wooden fence.png-cb4ca17f4b7e7cdf3c207d713be91e33.ctex"]
 
 [params]
 

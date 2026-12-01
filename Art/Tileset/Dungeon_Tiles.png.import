@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://24qfyp2d4aqo"
-path="res://.godot/imported/PowerupBox.png-a2f1873145022aa3a3142d7823ddb53d.ctex"
+uid="uid://dwj8sbjtlr3cf"
+path="res://.godot/imported/Dungeon_Tiles.png-6544ed2bba8c40a576533e9319307178.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/PowerupBox.png"
-dest_files=["res://.godot/imported/PowerupBox.png-a2f1873145022aa3a3142d7823ddb53d.ctex"]
+source_file="res://Art/Tileset/Dungeon_Tiles.png"
+dest_files=["res://.godot/imported/Dungeon_Tiles.png-6544ed2bba8c40a576533e9319307178.ctex"]
 
 [params]
 

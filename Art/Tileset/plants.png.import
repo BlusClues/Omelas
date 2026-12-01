@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byah3wq68l8st"
-path="res://.godot/imported/Floors_Tiles.png-3c0d8528791aa822331c889507f7e693.ctex"
+uid="uid://cthr2mhhjplt2"
+path="res://.godot/imported/plants.png-896e0673a3cd31672bdea288e13eec0b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Floors_Tiles.png"
-dest_files=["res://.godot/imported/Floors_Tiles.png-3c0d8528791aa822331c889507f7e693.ctex"]
+source_file="res://Art/Tileset/plants.png"
+dest_files=["res://.godot/imported/plants.png-896e0673a3cd31672bdea288e13eec0b.ctex"]
 
 [params]
 
