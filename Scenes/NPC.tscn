@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cyjn1gf7bcjy5" path="res://Art/Characters/NPC 1/Idle_Side-Sheet.png" id="1_fo5tq"]
 [ext_resource type="Texture2D" uid="uid://lf6s7nkkh062" path="res://Art/Characters/NPC 1/Walk_Side-Sheet.png" id="1_tdvfm"]
 [ext_resource type="Script" uid="uid://bipo4fabgxewv" path="res://Scripts/NPC.gd" id="1_xs5w8"]
+[ext_resource type="Texture2D" uid="uid://bsjvclchsk5v" path="res://Art/Speech1.png" id="4_7fgga"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
 size = Vector2(16, 9)
@@ -112,6 +113,11 @@ frame_progress = 0.21967903
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=471874412]
 position = Vector2(0, 12)
 shape = SubResource("RectangleShape2D_8u717")
+
+[node name="SpeechBubble" type="Sprite2D" parent="." unique_id=465050861]
+position = Vector2(1.0000001, -23)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("4_7fgga")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

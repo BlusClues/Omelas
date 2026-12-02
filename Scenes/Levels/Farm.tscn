@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://bd1nnllertds4" path="res://Scenes/NPC.tscn" id="9_2ot6d"]
 [ext_resource type="Script" uid="uid://bq42xws0lb0ir" path="res://Scripts/FarmLevelManager.gd" id="9_c35tk"]
 [ext_resource type="PackedScene" uid="uid://dl16t44gy0e84" path="res://Scenes/DungeonEntrance.tscn" id="13_cnnhn"]
+[ext_resource type="PackedScene" uid="uid://00djph00523b" path="res://Scenes/BedTrigger.tscn" id="15_egtn2"]
+[ext_resource type="PackedScene" uid="uid://cq7hlj1lgapkd" path="res://Scenes/LeaveTrigger.tscn" id="16_3sfc5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4swl2"]
 texture = ExtResource("1_ygi0r")
@@ -3118,6 +3120,7 @@ tile_set = SubResource("TileSet_bfetf")
 position = Vector2(550, 164)
 
 [node name="FarmLevelManager" type="Node2D" parent="." unique_id=1786528188]
+process_mode = 3
 position = Vector2(550, 164)
 script = ExtResource("9_c35tk")
 
@@ -3129,6 +3132,25 @@ position = Vector2(290, 448)
 
 [node name="NPC" parent="." unique_id=776438001 instance=ExtResource("9_2ot6d")]
 position = Vector2(238, 522)
+id = 1
+
+[node name="NPC2" parent="." unique_id=1264008264 instance=ExtResource("9_2ot6d")]
+position = Vector2(193, 522)
+id = 2
+
+[node name="NPC3" parent="." unique_id=2070644492 instance=ExtResource("9_2ot6d")]
+position = Vector2(148, 522)
+id = 3
+
+[node name="NPC4" parent="." unique_id=194572111 instance=ExtResource("9_2ot6d")]
+position = Vector2(104, 522)
+id = 4
 
 [node name="Player" parent="." unique_id=1876608790 instance=ExtResource("1_gcic8")]
-position = Vector2(943, 126)
+position = Vector2(950, 165)
+
+[node name="BedTrigger" parent="." unique_id=1700762279 instance=ExtResource("15_egtn2")]
+position = Vector2(952, 131)
+
+[node name="LeaveTrigger" parent="." unique_id=705863812 instance=ExtResource("16_3sfc5")]
+position = Vector2(1111, 543)

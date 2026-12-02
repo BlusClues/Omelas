@@ -1,0 +1,20 @@
+{
+	"days": [
+		{
+			"day": 1.0,
+			"description": "Farm wheat from your field to provide food for the people"
+		},
+		{
+			"day": 2.0,
+			"description": "Continue to farm your wheat field and provide for the people of Omelas"
+		},
+		{
+			"day": 3.0,
+			"description": "It's your birthday today! Dad said he had something to show you..."
+		},
+		{
+			"day": 4.0,
+			"description": "Continue to farm your wheat field and provide for the people of Omelas"
+		}
+	]
+}

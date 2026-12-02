@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cq7hlj1lgapkd"]
+
+[ext_resource type="Script" uid="uid://c4pun7v3lem1y" path="res://Scripts/LeaveTrigger.gd" id="1_b4vue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
+size = Vector2(84.75, 50)
+
+[node name="LeaveTrigger" type="Node2D" unique_id=705863812]
+script = ExtResource("1_b4vue")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1914922532]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=523838614]
+shape = SubResource("RectangleShape2D_raosv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

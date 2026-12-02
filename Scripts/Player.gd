@@ -15,7 +15,10 @@ var bread_count = 0
 var is_furnace_in_range = false
 var is_npc_in_range = false
 var is_entrance_in_range = false
-var current_scene_path 
+var is_bed_in_range = false
+var is_leave_in_range = false
+var current_scene_path
+var current_npc_id = -1
 
 
 func _ready() -> void:
@@ -28,6 +31,10 @@ func _ready() -> void:
 	GameManager.out_npc_range.connect(_on_npc_out_range)
 	GameManager.in_entrance_range.connect(_on_entrance_in_range)
 	GameManager.out_entrance_range.connect(_on_entrance_out_range)
+	GameManager.in_bed_range.connect(_on_bed_in_range)
+	GameManager.out_bed_range.connect(_on_bed_out_range)
+	GameManager.in_leave_range.connect(_on_leave_in_range)
+	GameManager.out_leave_range.connect(_on_leave_out_range)
 	
 	sprite.animation_finished.connect(_on_animation_finished)
 	current_scene_path = get_tree().current_scene.scene_file_path
@@ -40,34 +47,51 @@ func _unhandled_input(event: InputEvent) -> void:
 			currently_harvesting = true
 			sprite.play("harvest_" + last_direction)
 			
-			print("this crop has been harvested")
 			GameManager.was_harvested.emit(current_crop_id)
 			crop_count += 1
 			GameManager.update_crop_amount.emit(crop_count)
 		
 		# cook bread
 		if is_furnace_in_range and crop_count >= 1:
-			print("cooking")
 			bread_count += 1
 			crop_count -= 1
 			GameManager.update_crop_amount.emit(crop_count)
 			GameManager.update_bread_amount.emit(bread_count)
 		
 		# interact with the npc
-		if is_npc_in_range and bread_count >= 1:
-			print("giving bread")
-			bread_count -= 1
-			GameManager.update_bread_amount.emit(bread_count)
+		if is_npc_in_range:
+			if not GameManager.dialogue_showing:
+				GameManager.interacted_with_npc.emit(current_npc_id)
+			else:
+				if bread_count >= 1 and !GameManager.fed_npcs.has(current_npc_id):
+					bread_count -= 1
+					GameManager.fed_npcs.append(current_npc_id)
+					GameManager.update_bread_amount.emit(bread_count)
+					GameManager.bread_given_to_npc.emit(current_npc_id)
+				else:
+					GameManager.player_missing_bread.emit()
+					
+				GameManager.finished_dialogue.emit()		
 			
 		# interact with entrance
-		if is_entrance_in_range:
-			print("entering dungeon")
+		if is_entrance_in_range and GameManager.day_count == 3:
 			if current_scene_path == dungeon_scene:
 				get_tree().change_scene_to_file(farm_scene)
 			elif current_scene_path == farm_scene:
 				get_tree().change_scene_to_file(dungeon_scene)
-			
-
+				
+		# interact with bed
+		if is_bed_in_range:
+			GameManager.day_count += 1
+			GameManager.is_day_starting = true
+			get_tree().reload_current_scene()
+		
+		# interact with leave trigger
+		if is_leave_in_range:
+			# print("Leaving Omelas")
+			GameManager.player_making_leave_choice.emit()
+		
+		
 func _physics_process(delta: float) -> void:
 	if currently_harvesting:
 		velocity = Vector2.ZERO
@@ -126,29 +150,42 @@ func _on_animation_finished() -> void:
 
 # check if the furnace is in range
 func _on_furnace_in_range() -> void:
-	print("furnace in range")
 	is_furnace_in_range = true
 
 func _on_furnace_out_range() -> void:
-	print("furnace out range")
 	is_furnace_in_range = false
 
 
 # check if the npc is within range
-func _on_npc_in_range() -> void:
-	print("npc in range")
+func _on_npc_in_range(npc_id: int) -> void:
 	is_npc_in_range = true
+	current_npc_id = npc_id
 	
-func _on_npc_out_range() -> void:
-	print("npc out range")
-	is_npc_in_range = false
+func _on_npc_out_range(npc_id: int) -> void:
+	if current_npc_id == npc_id:
+		is_npc_in_range = false
+		current_npc_id = -1
 
 
 # check if the entrance is within range
 func _on_entrance_in_range() -> void:
-	# print("entered dungeon")
 	is_entrance_in_range = true
 
 func _on_entrance_out_range() -> void:
-	# print("exited dungeon")
 	is_entrance_in_range = false
+	
+
+# check if the bed is within range
+func _on_bed_in_range() -> void:
+	is_bed_in_range = true
+
+func _on_bed_out_range() -> void:
+	is_bed_in_range = false
+	
+
+# check if the leave trigger is in range
+func _on_leave_in_range() -> void:
+	is_leave_in_range = true
+
+func _on_leave_out_range() -> void:
+	is_leave_in_range = false

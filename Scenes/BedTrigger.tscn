@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://00djph00523b"]
+
+[ext_resource type="Script" uid="uid://q78sgyvdwnbh" path="res://Scripts/BedTrigger.gd" id="1_6racc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
+size = Vector2(20, 40)
+
+[node name="BedTrigger" type="Node2D" unique_id=1700762279]
+script = ExtResource("1_6racc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1291062844]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=717903572]
+shape = SubResource("RectangleShape2D_raosv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

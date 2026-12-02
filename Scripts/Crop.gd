@@ -14,7 +14,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	# for debugging. probs change later
 	if was_harvested and !checked:
-		print("This is done")
 		checked = true
 		self.queue_free()
 
@@ -22,7 +21,6 @@ func _process(delta: float) -> void:
 # check if the player is in range of the crop
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		print("Harvesting crop")
 		if !was_harvested:
 			GameManager.attempt_harvest.emit(id)
 

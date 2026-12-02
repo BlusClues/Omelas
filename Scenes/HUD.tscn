@@ -5,11 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://c7q37a1eq01bf" path="res://Art/free_bread_bites_14.png" id="3_psnte"]
 
 [node name="HUD" type="Node2D" unique_id=1998048584]
+process_mode = 3
 script = ExtResource("1_sd512")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1842386352]
 
 [node name="CropPanel" type="Panel" parent="CanvasLayer" unique_id=2078107863]
+visible = false
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -34,13 +36,14 @@ position = Vector2(88, 24)
 scale = Vector2(3, 3)
 texture = ExtResource("2_jo1ms")
 
-[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=247442063]
+[node name="BreadPanel" type="Panel" parent="CanvasLayer" unique_id=247442063]
+visible = false
 offset_left = 40.0
 offset_top = 104.0
 offset_right = 160.0
 offset_bottom = 152.0
 
-[node name="BreadLabel" type="Label" parent="CanvasLayer/Panel" unique_id=324693935]
+[node name="BreadLabel" type="Label" parent="CanvasLayer/BreadPanel" unique_id=324693935]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -51,7 +54,122 @@ offset_bottom = 13.0
 theme_override_font_sizes/font_size = 56
 text = "10"
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Panel" unique_id=1458245965]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/BreadPanel" unique_id=1458245965]
 position = Vector2(88, 24)
 scale = Vector2(3, 3)
 texture = ExtResource("3_psnte")
+
+[node name="DayStartPanel" type="Panel" parent="CanvasLayer" unique_id=1211860200]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DayLabel" type="Label" parent="CanvasLayer/DayStartPanel" unique_id=1313680245]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 504.0
+offset_top = 136.0
+offset_right = -465.0
+offset_bottom = -435.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 56
+text = "Day 10"
+
+[node name="DescriptionLabel" type="Label" parent="CanvasLayer/DayStartPanel" unique_id=386560771]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 248.0
+offset_top = 376.0
+offset_right = -234.0
+offset_bottom = -238.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Farm wheat from your field to provide food for the people"
+
+[node name="WakeButton" type="Button" parent="CanvasLayer/DayStartPanel" unique_id=1378952673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 528.0
+offset_top = 480.0
+offset_right = -513.0
+offset_bottom = -126.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Wake Up"
+
+[node name="DialoguePanel" type="Panel" parent="CanvasLayer" unique_id=2072427036]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 528.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueLabel" type="Label" parent="CanvasLayer/DialoguePanel" unique_id=175651616]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 104.0
+offset_top = 24.0
+offset_right = -99.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Woman: Oh man, I would love to have some bread right now!"
+horizontal_alignment = 1
+
+[node name="LeavePanel" type="Panel" parent="CanvasLayer" unique_id=1525644859]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeaveLabel" type="Label" parent="CanvasLayer/LeavePanel" unique_id=1227283589]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 160.0
+offset_right = 1076.0
+offset_bottom = 223.0
+theme_override_font_sizes/font_size = 45
+text = "Are you sure you would like to leave Omelas?"
+
+[node name="YesButton" type="Button" parent="CanvasLayer/LeavePanel" unique_id=770266203]
+layout_mode = 0
+offset_left = 296.0
+offset_top = 384.0
+offset_right = 440.0
+offset_bottom = 440.0
+theme_override_font_sizes/font_size = 32
+text = "Yes"
+
+[node name="NoButton" type="Button" parent="CanvasLayer/LeavePanel" unique_id=1252257240]
+layout_mode = 0
+offset_left = 744.0
+offset_top = 384.0
+offset_right = 888.0
+offset_bottom = 440.0
+theme_override_font_sizes/font_size = 32
+text = "No"
+
+[connection signal="pressed" from="CanvasLayer/DayStartPanel/WakeButton" to="." method="_on_wake_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/LeavePanel/YesButton" to="." method="_on_yes_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/LeavePanel/NoButton" to="." method="_on_no_button_pressed"]
