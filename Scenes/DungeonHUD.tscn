@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://2cl3dk1i7upv"]
+
+[ext_resource type="Script" uid="uid://djo0if5i31uje" path="res://Scripts/DungeonHud.gd" id="1_iltwd"]
+
+[node name="DungeonHUD" type="Node2D" unique_id=555237356]
+script = ExtResource("1_iltwd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=148005950]
+
+[node name="StartingPanel" type="Panel" parent="CanvasLayer" unique_id=1026331457]
+visible = false
+anchors_preset = -1
+anchor_right = 1.0020001
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 536.0
+offset_right = -0.30407715
+
+[node name="Label" type="Label" parent="CanvasLayer/StartingPanel" unique_id=1994214735]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 67.0
+offset_top = 34.0
+offset_right = -78.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "You never knew this was under the city the whole time. However, something feels off..."
+
+[node name="ChildPanel" type="Panel" parent="CanvasLayer" unique_id=1591973457]
+anchors_preset = -1
+anchor_right = 1.0020001
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 536.0
+offset_right = -0.30407715
+
+[node name="Label" type="Label" parent="CanvasLayer/ChildPanel" unique_id=45175669]
+custom_minimum_size = Vector2(934, 0)
+custom_maximum_size = Vector2(1000, 71)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 81.0
+offset_top = 18.0
+offset_right = -72.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "Looking at the terrible state that this child is in, you realise that this utopia of a city is balanced on their suffering"
+horizontal_alignment = 1
+autowrap_mode = 2

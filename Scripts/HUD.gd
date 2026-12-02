@@ -11,6 +11,8 @@ extends Node2D
 @onready var dialogue_label = $CanvasLayer/DialoguePanel/DialogueLabel
 @onready var description_label = $CanvasLayer/DayStartPanel/DescriptionLabel
 @onready var leave_panel = $CanvasLayer/LeavePanel
+@onready var gameover_panel = $CanvasLayer/GameoverPanel
+@onready var dad_panel = $CanvasLayer/DadPanel
 
 var current_crop_count = 0
 var current_bread_count = 0
@@ -24,6 +26,7 @@ func _ready() -> void:
 	GameManager.update_crop_amount.connect(_on_player_update_crop_amount)
 	GameManager.update_bread_amount.connect(_on_player_update_bread_amount)
 	GameManager.interacted_with_npc.connect(_on_player_interacted_with_npc)
+	GameManager.interacted_with_dad.connect(_on_player_interacted_with_dad)
 	GameManager.finished_dialogue.connect(_on_player_finished_dialogue)
 	GameManager.player_making_leave_choice.connect(_on_player_make_leave_choice)
 	crop_label.text = str(current_crop_count)
@@ -31,6 +34,9 @@ func _ready() -> void:
 	dialogue_label.text = hungry
 
 	dialogue_panel.visible = false
+	leave_panel.visible = false
+	gameover_panel.visible = false
+	dad_panel.visible = false
 	
 	day_data = load_json_file(json_file)
 	for day in day_data["days"]:
@@ -44,6 +50,8 @@ func _ready() -> void:
 		bread_panel.visible = false
 		day_start_label.visible = true
 		leave_panel.visible = false
+		gameover_panel.visible = false
+		dad_panel.visible = false
 		update_day()
 
 
@@ -66,6 +74,9 @@ func update_day():
 	var day_info = day_library[GameManager.day_count]
 	description_label.text = day_info["description"]
 	GameManager.fed_npcs.clear()
+	
+	if GameManager.day_count >= 3:
+		GameManager.remove_blockers.emit()
 
 # update the label with the correct crop amount
 func _on_player_update_crop_amount(current_crop_amount: int) -> void:
@@ -86,6 +97,7 @@ func _on_player_interacted_with_npc(_npc_id: int) -> void:
 # Close dialogue when the player is finished
 func _on_player_finished_dialogue() -> void:
 	dialogue_panel.visible = false
+	dad_panel.visible = false
 	GameManager.dialogue_showing = false
 
 # what happens when you press wake up button
@@ -96,15 +108,26 @@ func _on_wake_button_pressed() -> void:
 	bread_panel.visible = true
 	day_start_label.visible = false
 	leave_panel.visible = false
+	gameover_panel.visible = false
+	dad_panel.visible = false
 
 # check what the player decided to do
 func _on_yes_button_pressed() -> void:
-	print("Leaving Omelas")
-	leave_panel.visible = false #change later with final menu. (just dont want to do rn)
+	leave_panel.visible = false
+	gameover_panel.visible = true
 
 func _on_no_button_pressed() -> void:
-	print("you stayed")
 	leave_panel.visible = false
 
+# Check if the player is trying to make choice to leave
 func _on_player_make_leave_choice() -> void:
 	leave_panel.visible = true
+
+# Check if quit button was pressed
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()
+
+# check if interacting with dad
+func _on_player_interacted_with_dad() -> void:
+	GameManager.dialogue_showing = true
+	dad_panel.visible = true

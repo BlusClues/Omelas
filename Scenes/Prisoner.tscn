@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dr1jmdt48g08r"]
 
+[ext_resource type="Script" uid="uid://dfwgqjadxykva" path="res://Scripts/Prisoner.gd" id="1_nm7tl"]
 [ext_resource type="Texture2D" uid="uid://bjox4s4s5waqf" path="res://Art/Characters/Prisoner/character.png" id="1_tgoma"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nm7tl"]
@@ -40,6 +41,7 @@ animations = [{
 size = Vector2(20, 9)
 
 [node name="Prisoner" type="Node2D" unique_id=291158311]
+script = ExtResource("1_nm7tl")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1549465993]
 

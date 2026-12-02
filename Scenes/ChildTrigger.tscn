@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bhf4324yblxgv"]
+
+[ext_resource type="Script" uid="uid://bva4108mw8v18" path="res://Scripts/ChildTrigger.gd" id="1_41lvg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
+size = Vector2(64, 27)
+
+[node name="ChildTrigger" type="Node2D" unique_id=93930885]
+script = ExtResource("1_41lvg")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1858436649]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=8520798]
+position = Vector2(22, 3.5)
+shape = SubResource("RectangleShape2D_raosv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

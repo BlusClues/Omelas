@@ -135,6 +135,34 @@ theme_override_font_sizes/font_size = 32
 text = "Woman: Oh man, I would love to have some bread right now!"
 horizontal_alignment = 1
 
+[node name="DadPanel" type="Panel" parent="CanvasLayer" unique_id=863716864]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 528.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DadLabel" type="Label" parent="CanvasLayer/DadPanel" unique_id=1307869983]
+custom_maximum_size = Vector2(940, 93)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 104.0
+offset_top = 24.0
+offset_right = -99.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Dad: Come down here with me for a moment. There is something you need to see"
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="LeavePanel" type="Panel" parent="CanvasLayer" unique_id=1525644859]
 visible = false
 anchors_preset = 15
@@ -170,6 +198,60 @@ offset_bottom = 440.0
 theme_override_font_sizes/font_size = 32
 text = "No"
 
+[node name="GameoverPanel" type="Panel" parent="CanvasLayer" unique_id=1840619502]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameoverLabel" type="Label" parent="CanvasLayer/GameoverPanel" unique_id=639560816]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 504.0
+offset_top = 136.0
+offset_right = -465.0
+offset_bottom = -435.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 56
+text = "You Left Omelas"
+
+[node name="DescriptionLabel" type="Label" parent="CanvasLayer/GameoverPanel" unique_id=616264023]
+custom_maximum_size = Vector2(670, 71)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 256.0
+offset_top = 344.0
+offset_right = -226.0
+offset_bottom = -233.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "There is no turning back. But whatever is in store for you out here will be better than the secrets they hide below"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/GameoverPanel" unique_id=2031730396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 528.0
+offset_top = 480.0
+offset_right = -513.0
+offset_bottom = -126.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
 [connection signal="pressed" from="CanvasLayer/DayStartPanel/WakeButton" to="." method="_on_wake_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/LeavePanel/YesButton" to="." method="_on_yes_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/LeavePanel/NoButton" to="." method="_on_no_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameoverPanel/QuitButton" to="." method="_on_quit_button_pressed"]

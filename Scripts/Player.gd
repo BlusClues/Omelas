@@ -17,6 +17,8 @@ var is_npc_in_range = false
 var is_entrance_in_range = false
 var is_bed_in_range = false
 var is_leave_in_range = false
+var is_child_in_range = false
+var is_dad_in_range = false
 var current_scene_path
 var current_npc_id = -1
 
@@ -35,6 +37,10 @@ func _ready() -> void:
 	GameManager.out_bed_range.connect(_on_bed_out_range)
 	GameManager.in_leave_range.connect(_on_leave_in_range)
 	GameManager.out_leave_range.connect(_on_leave_out_range)
+	GameManager.in_child_range.connect(_on_child_in_range)
+	GameManager.out_child_range.connect(_on_child_out_range)
+	GameManager.in_dad_range.connect(_on_dad_in_range)
+	GameManager.out_dad_range.connect(_on_dad_out_range)
 	
 	sprite.animation_finished.connect(_on_animation_finished)
 	current_scene_path = get_tree().current_scene.scene_file_path
@@ -76,6 +82,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# interact with entrance
 		if is_entrance_in_range and GameManager.day_count == 3:
 			if current_scene_path == dungeon_scene:
+				GameManager.coming_from_dungeon = true
 				get_tree().change_scene_to_file(farm_scene)
 			elif current_scene_path == farm_scene:
 				get_tree().change_scene_to_file(dungeon_scene)
@@ -88,8 +95,25 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		# interact with leave trigger
 		if is_leave_in_range:
-			# print("Leaving Omelas")
 			GameManager.player_making_leave_choice.emit()
+		
+		# advance dialogue when first entering dungeon
+		if current_scene_path == dungeon_scene:
+			GameManager.advance_dialogue.emit()
+		
+		# interact with child
+		if is_child_in_range:
+			if not GameManager.dialogue_showing:
+				GameManager.interacted_with_child.emit()
+			else:
+				GameManager.finished_dialogue.emit()
+		
+		# interact with dad
+		if is_dad_in_range:
+			if not GameManager.dialogue_showing:
+				GameManager.interacted_with_dad.emit()
+			else:
+				GameManager.finished_dialogue.emit()
 		
 		
 func _physics_process(delta: float) -> void:
@@ -189,3 +213,17 @@ func _on_leave_in_range() -> void:
 
 func _on_leave_out_range() -> void:
 	is_leave_in_range = false
+	
+# check if the child is in range
+func _on_child_in_range() -> void:
+	is_child_in_range = true
+
+func _on_child_out_range() -> void:
+	is_child_in_range = false
+
+# check if dad is in range
+func _on_dad_in_range() -> void:
+	is_dad_in_range = true
+	
+func _on_dad_out_range() -> void:
+	is_dad_in_range = false
