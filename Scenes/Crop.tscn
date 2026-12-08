@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dmgfn6stitrjb" path="res://Art/WheatFull.png" id="2_qavp0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
-size = Vector2(12, 16)
+size = Vector2(9, 15)
 
 [node name="Crop" type="Node2D" unique_id=1619305142 groups=["crop"]]
 script = ExtResource("1_dmuak")
@@ -15,7 +15,7 @@ script = ExtResource("1_dmuak")
 texture = ExtResource("2_qavp0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=470136373]
-position = Vector2(0, -1)
+position = Vector2(0.5, -0.5)
 shape = SubResource("RectangleShape2D_raosv")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

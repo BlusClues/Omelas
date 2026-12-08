@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cagxrwrcyp7ii"]
+
+[ext_resource type="Script" uid="uid://bdpn76orau5qs" path="res://Scripts/LeaveSign.gd" id="1_cbexq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
+size = Vector2(28, 24)
+
+[node name="LeaveSign" type="Node2D" unique_id=616757464]
+script = ExtResource("1_cbexq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=243691072]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1931374802]
+position = Vector2(1048, 524)
+shape = SubResource("RectangleShape2D_raosv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

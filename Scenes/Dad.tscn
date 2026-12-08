@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkykuo4jkqd0y"]
 
 [ext_resource type="Texture2D" uid="uid://cfrk4ym06o4ec" path="res://Art/Dad.png" id="1_1fccy"]
-[ext_resource type="Script" uid="uid://c56wecb2qexdy" path="res://Scenes/Dad.gd" id="1_gogmu"]
+[ext_resource type="Script" uid="uid://c56wecb2qexdy" path="res://Scripts/Dad.gd" id="1_gogmu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gogmu"]
 atlas = ExtResource("1_1fccy")

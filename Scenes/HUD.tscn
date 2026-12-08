@@ -163,6 +163,34 @@ text = "Dad: Come down here with me for a moment. There is something you need to
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="SignPanel" type="Panel" parent="CanvasLayer" unique_id=1038835268]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 528.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SignLabel" type="Label" parent="CanvasLayer/SignPanel" unique_id=1652063204]
+custom_maximum_size = Vector2(940, 93)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 104.0
+offset_top = 24.0
+offset_right = -99.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Sign: This is the way out of the city of Omelas. Anyone who leaves is no longer permitted to return."
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="LeavePanel" type="Panel" parent="CanvasLayer" unique_id=1525644859]
 visible = false
 anchors_preset = 15

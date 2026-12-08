@@ -19,6 +19,7 @@ var is_bed_in_range = false
 var is_leave_in_range = false
 var is_child_in_range = false
 var is_dad_in_range = false
+var is_sign_in_range = false
 var current_scene_path
 var current_npc_id = -1
 
@@ -41,6 +42,8 @@ func _ready() -> void:
 	GameManager.out_child_range.connect(_on_child_out_range)
 	GameManager.in_dad_range.connect(_on_dad_in_range)
 	GameManager.out_dad_range.connect(_on_dad_out_range)
+	GameManager.in_sign_range.connect(_on_sign_in_range)
+	GameManager.out_sign_range.connect(_on_sign_out_range)
 	
 	sprite.animation_finished.connect(_on_animation_finished)
 	current_scene_path = get_tree().current_scene.scene_file_path
@@ -84,6 +87,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if current_scene_path == dungeon_scene:
 				GameManager.coming_from_dungeon = true
 				get_tree().change_scene_to_file(farm_scene)
+				GameManager.first_left_dungeon = true
 			elif current_scene_path == farm_scene:
 				get_tree().change_scene_to_file(dungeon_scene)
 				
@@ -115,6 +119,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			else:
 				GameManager.finished_dialogue.emit()
 		
+		# interact with sign
+		if is_sign_in_range:
+			if not GameManager.dialogue_showing:
+				GameManager.interacted_with_sign.emit()
+			else:
+				GameManager.finished_dialogue.emit()
 		
 func _physics_process(delta: float) -> void:
 	if currently_harvesting:
@@ -189,6 +199,8 @@ func _on_npc_out_range(npc_id: int) -> void:
 	if current_npc_id == npc_id:
 		is_npc_in_range = false
 		current_npc_id = -1
+		if GameManager.dialogue_showing:
+			GameManager.finished_dialogue.emit()
 
 
 # check if the entrance is within range
@@ -220,6 +232,8 @@ func _on_child_in_range() -> void:
 
 func _on_child_out_range() -> void:
 	is_child_in_range = false
+	if GameManager.dialogue_showing:
+		GameManager.finished_dialogue.emit()
 
 # check if dad is in range
 func _on_dad_in_range() -> void:
@@ -227,3 +241,13 @@ func _on_dad_in_range() -> void:
 	
 func _on_dad_out_range() -> void:
 	is_dad_in_range = false
+	if GameManager.dialogue_showing:
+		GameManager.finished_dialogue.emit()
+
+func _on_sign_in_range() -> void:
+	is_sign_in_range = true
+
+func _on_sign_out_range() -> void:
+	is_sign_in_range = false
+	if GameManager.dialogue_showing:
+		GameManager.finished_dialogue.emit()

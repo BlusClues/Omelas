@@ -5,6 +5,8 @@ var day_count = 1
 var dialogue_showing = false
 var fed_npcs: Array[int] = []
 var coming_from_dungeon = false
+var child_fell = false
+var first_left_dungeon = false
 
 signal attempt_harvest(current_id: int)
 signal was_harvested(current_id: int)
@@ -35,6 +37,9 @@ signal child_falls()
 signal in_dad_range()
 signal out_dad_range()
 signal interacted_with_dad()
+signal in_sign_range()
+signal out_sign_range()
+signal interacted_with_sign()
 
 ## This file is set to auto load meaning it is available in every scene
 # used as the central game manager

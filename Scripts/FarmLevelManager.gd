@@ -18,6 +18,7 @@ func _ready() -> void:
 	if GameManager.coming_from_dungeon:
 		player.global_position = dungeon_exit_spawn.global_position
 		GameManager.coming_from_dungeon = false
+		GameManager.remove_blockers.emit()
 
 # spawn crops on farmable tiles
 func spawn_crops_on_tiles() -> void:

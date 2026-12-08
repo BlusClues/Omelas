@@ -7,4 +7,7 @@ func _ready() -> void:
 
 # make child fall after interaction
 func _on_dungeonHUD_child_falls() -> void:
-	sprite.play("fall")
+	if GameManager.child_fell == false:
+		sprite.play("fall")
+
+	GameManager.child_fell = true
