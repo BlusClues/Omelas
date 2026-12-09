@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://ogndu0jrr2do"]
+
+[ext_resource type="Script" uid="uid://clrh6u2a2qdfm" path="res://Scenes/Levels/TitleScreen.gd" id="1_8d7lx"]
+[ext_resource type="Texture2D" uid="uid://cpvvyvs0xawik" path="res://Art/keyboard_w.png" id="1_8t4ah"]
+[ext_resource type="Texture2D" uid="uid://dfjcwve3u8imm" path="res://Art/keyboard_a.png" id="2_8d7lx"]
+[ext_resource type="Texture2D" uid="uid://bkui1pgybdcdu" path="res://Art/keyboard_s.png" id="3_oofmi"]
+[ext_resource type="Texture2D" uid="uid://daj0dglvi44fx" path="res://Art/keyboard_d.png" id="4_jmbsi"]
+[ext_resource type="Texture2D" uid="uid://bicr8qwei3joa" path="res://Art/keyboard_e.png" id="5_1wpe0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n2pdv"]
+bg_color = Color(0.20152655, 0.20152661, 0.20152646, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8t4ah"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="TitleScreen" type="Node2D" unique_id=1786978466]
+script = ExtResource("1_8d7lx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1210719841]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=2027176925]
+anchors_preset = -1
+anchor_right = 1.001
+anchor_bottom = 1.0020001
+offset_right = -0.15209961
+offset_bottom = -0.29608154
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel" unique_id=1116965969]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 216.0
+offset_top = 64.0
+offset_right = -189.0
+offset_bottom = -502.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "The Ones Who Walk Away"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/Panel" unique_id=2027629643]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 520.0
+offset_top = 320.0
+offset_right = -466.0
+offset_bottom = -275.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_n2pdv")
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/Panel" unique_id=1082293704]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 520.0
+offset_top = 424.0
+offset_right = -466.0
+offset_bottom = -171.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_8t4ah")
+text = "Quit"
+
+[node name="ControlPanel" type="Panel" parent="CanvasLayer/Panel" unique_id=1598782005]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 304.0
+offset_right = -685.0
+offset_bottom = 62.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ControlLabel" type="Label" parent="CanvasLayer/Panel/ControlPanel" unique_id=1594791859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 176.0
+offset_top = 16.0
+offset_right = -162.0
+offset_bottom = -352.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "Controls"
+
+[node name="KeyboardW" type="Sprite2D" parent="CanvasLayer/Panel/ControlPanel" unique_id=1475519640]
+position = Vector2(115, 117)
+texture = ExtResource("1_8t4ah")
+
+[node name="KeyboardA" type="Sprite2D" parent="CanvasLayer/Panel/ControlPanel" unique_id=457849694]
+position = Vector2(59, 173)
+texture = ExtResource("2_8d7lx")
+
+[node name="KeyboardS" type="Sprite2D" parent="CanvasLayer/Panel/ControlPanel" unique_id=38439805]
+position = Vector2(115, 173)
+texture = ExtResource("3_oofmi")
+
+[node name="KeyboardD" type="Sprite2D" parent="CanvasLayer/Panel/ControlPanel" unique_id=788649466]
+position = Vector2(171, 173)
+texture = ExtResource("4_jmbsi")
+
+[node name="KeyboardE" type="Sprite2D" parent="CanvasLayer/Panel/ControlPanel" unique_id=1605354340]
+position = Vector2(329, 144)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_1wpe0")
+
+[node name="WASDLabel" type="Label" parent="CanvasLayer/Panel/ControlPanel" unique_id=1050430765]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 208.0
+offset_right = -282.0
+offset_bottom = -165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "To Move"
+
+[node name="ELabel" type="Label" parent="CanvasLayer/Panel/ControlPanel" unique_id=1192017936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 254.0
+offset_top = 181.0
+offset_right = -51.0
+offset_bottom = -155.0
+theme_override_font_sizes/font_size = 24
+text = "To Harvest or Interact"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel/ControlPanel" unique_id=1942546393]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.86500007
+offset_left = 40.0
+offset_top = 280.0
+offset_right = -43.0
+offset_bottom = -44.055023
+theme_override_font_sizes/font_size = 20
+text = "Sleep in your bed to progress the days"
+
+[connection signal="pressed" from="CanvasLayer/Panel/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/QuitButton" to="." method="_on_quit_button_pressed"]

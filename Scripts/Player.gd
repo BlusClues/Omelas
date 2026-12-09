@@ -225,6 +225,7 @@ func _on_bed_out_range() -> void:
 # check if the leave trigger is in range
 func _on_leave_in_range() -> void:
 	GameManager.player_making_leave_choice.emit()
+	get_tree().paused = true
 	
 # check if the child is in range
 func _on_child_in_range() -> void:

@@ -152,6 +152,7 @@ func _on_yes_button_pressed() -> void:
 
 func _on_no_button_pressed() -> void:
 	leave_panel.visible = false
+	get_tree().paused = false
 
 # Check if the player is trying to make choice to leave
 func _on_player_make_leave_choice() -> void:

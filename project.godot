@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Omelas"
-run/main_scene="uid://4bx35bys2clg"
+run/main_scene="uid://ogndu0jrr2do"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Art/icon.svg"
 
