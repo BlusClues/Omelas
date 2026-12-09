@@ -8,6 +8,9 @@ var coming_from_dungeon = false
 var child_fell = false
 var first_left_dungeon = false
 
+var bread_amount = 0
+var wheat_amount = 0
+
 signal attempt_harvest(current_id: int)
 signal was_harvested(current_id: int)
 signal left_crop_range()
@@ -26,7 +29,6 @@ signal player_missing_bread()
 signal in_bed_range()
 signal out_bed_range()
 signal in_leave_range()
-signal out_leave_range()
 signal player_making_leave_choice()
 signal advance_dialogue()
 signal in_child_range()
@@ -40,6 +42,7 @@ signal interacted_with_dad()
 signal in_sign_range()
 signal out_sign_range()
 signal interacted_with_sign()
+signal spawn_key_indicator()
 
 ## This file is set to auto load meaning it is available in every scene
 # used as the central game manager

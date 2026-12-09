@@ -37,13 +37,17 @@ func _ready() -> void:
 	GameManager.in_bed_range.connect(_on_bed_in_range)
 	GameManager.out_bed_range.connect(_on_bed_out_range)
 	GameManager.in_leave_range.connect(_on_leave_in_range)
-	GameManager.out_leave_range.connect(_on_leave_out_range)
 	GameManager.in_child_range.connect(_on_child_in_range)
 	GameManager.out_child_range.connect(_on_child_out_range)
 	GameManager.in_dad_range.connect(_on_dad_in_range)
 	GameManager.out_dad_range.connect(_on_dad_out_range)
 	GameManager.in_sign_range.connect(_on_sign_in_range)
 	GameManager.out_sign_range.connect(_on_sign_out_range)
+
+	crop_count = GameManager.wheat_amount
+	bread_count = GameManager.bread_amount
+	GameManager.update_crop_amount.emit(crop_count)
+	GameManager.update_bread_amount.emit(bread_count)
 	
 	sprite.animation_finished.connect(_on_animation_finished)
 	current_scene_path = get_tree().current_scene.scene_file_path
@@ -58,32 +62,35 @@ func _unhandled_input(event: InputEvent) -> void:
 			
 			GameManager.was_harvested.emit(current_crop_id)
 			crop_count += 1
+			GameManager.wheat_amount = crop_count
 			GameManager.update_crop_amount.emit(crop_count)
 		
 		# cook bread
 		if is_furnace_in_range and crop_count >= 1:
 			bread_count += 1
 			crop_count -= 1
+			GameManager.wheat_amount = crop_count
+			GameManager.bread_amount = bread_count
 			GameManager.update_crop_amount.emit(crop_count)
 			GameManager.update_bread_amount.emit(bread_count)
 		
-		# interact with the npc
+		# interact with the npc	
 		if is_npc_in_range:
 			if not GameManager.dialogue_showing:
-				GameManager.interacted_with_npc.emit(current_npc_id)
-			else:
 				if bread_count >= 1 and !GameManager.fed_npcs.has(current_npc_id):
 					bread_count -= 1
+					GameManager.bread_amount = bread_count
 					GameManager.fed_npcs.append(current_npc_id)
 					GameManager.update_bread_amount.emit(bread_count)
 					GameManager.bread_given_to_npc.emit(current_npc_id)
 				else:
 					GameManager.player_missing_bread.emit()
-					
-				GameManager.finished_dialogue.emit()		
+				GameManager.interacted_with_npc.emit(current_npc_id)
+			else:
+				GameManager.finished_dialogue.emit()
 			
 		# interact with entrance
-		if is_entrance_in_range and GameManager.day_count == 3:
+		if is_entrance_in_range and GameManager.day_count >= 3:
 			if current_scene_path == dungeon_scene:
 				GameManager.coming_from_dungeon = true
 				get_tree().change_scene_to_file(farm_scene)
@@ -96,10 +103,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			GameManager.day_count += 1
 			GameManager.is_day_starting = true
 			get_tree().reload_current_scene()
-		
-		# interact with leave trigger
-		if is_leave_in_range:
-			GameManager.player_making_leave_choice.emit()
 		
 		# advance dialogue when first entering dungeon
 		if current_scene_path == dungeon_scene:
@@ -221,10 +224,7 @@ func _on_bed_out_range() -> void:
 
 # check if the leave trigger is in range
 func _on_leave_in_range() -> void:
-	is_leave_in_range = true
-
-func _on_leave_out_range() -> void:
-	is_leave_in_range = false
+	GameManager.player_making_leave_choice.emit()
 	
 # check if the child is in range
 func _on_child_in_range() -> void:
@@ -246,6 +246,7 @@ func _on_dad_out_range() -> void:
 
 func _on_sign_in_range() -> void:
 	is_sign_in_range = true
+	GameManager.spawn_key_indicator.emit()
 
 func _on_sign_out_range() -> void:
 	is_sign_in_range = false

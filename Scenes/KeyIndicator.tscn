@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://djekdidyv14gx"]
+
+[ext_resource type="Script" uid="uid://d2wawvnl4i8as" path="res://Scenes/KeyIndicator.gd" id="1_0vkdh"]
+[ext_resource type="Texture2D" uid="uid://bicr8qwei3joa" path="res://Art/keyboard_e.png" id="1_iw3o0"]
+[ext_resource type="Texture2D" uid="uid://d3bmnsq7w88d7" path="res://Art/keyboard_e_outline.png" id="2_0vkdh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_raosv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_iw3o0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_0vkdh")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 0.5
+}]
+
+[node name="KeyIndicator" type="Node2D" unique_id=722145011]
+script = ExtResource("1_0vkdh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=731487920]
+position = Vector2(0, -20)
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_raosv")
+animation = &"idle"
+frame_progress = 0.21264191

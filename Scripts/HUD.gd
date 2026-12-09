@@ -21,11 +21,23 @@ var current_bread_count = 0
 var day_data
 var day_library = {}
 
-var citizen_thanks_msg = "Citizen: Thank you for the bread, this is going to taste so good!"
-var citizen_hungry_msg = "Citizen: Oh man, I would love to have some bread right now!"
+var citizen_hungry_msg1 = "Citizen: Oh man, I would love to have some bread right now!"
+var citizen_hungry_msg2 = "Citizen: My stomach is growling louder than a bat in a cave!"
+var citizen_hungry_msg3 = "Citizen: Please, just a little bread. I'm running on empty here!"
+var citizen_hungry_msg4 = "Citizen: Even a single loaf would turn this whole day around."
+var citizen_hungry_msg5 = "Citizen: Fresh bread sounds like a dream right now."
+
+var citizen_thanks_msg1 = "Citizen: Thank you for the bread, this is going to taste so good!"
+var citizen_thanks_msg2 = "Citizen: Oh man, you're the best. Thank you!"
+var citizen_thanks_msg3 = "Citizen: You're a lifesaver! Smells warm right out of the oven."
+var citizen_thanks_msg4 = "Citizen: Thank you kindly! Nobody goes hungry on your watch."
+var citizen_thanks_msg5 = "Citizen: Yay, bread! Thank you so much!"
+
 var dad_before_dungeon_msg = "Dad: Come down here with me for a moment. There is something you need to see."
 var dad_after_dungeon_msg = "Dad: Unfortunately, that is what must be in order for us to live in this utopia. Without it this land would be in chaos."
 
+var citizen_thanks_messages = [citizen_thanks_msg1, citizen_thanks_msg2, citizen_thanks_msg3, citizen_thanks_msg4, citizen_thanks_msg5]
+var citizen_hungry_messages = [citizen_hungry_msg1, citizen_hungry_msg2, citizen_hungry_msg3, citizen_hungry_msg4, citizen_hungry_msg5]
 
 func _ready() -> void:
 	GameManager.update_crop_amount.connect(_on_player_update_crop_amount)
@@ -37,7 +49,7 @@ func _ready() -> void:
 	GameManager.interacted_with_sign.connect(_on_player_interacted_with_sign)
 	crop_label.text = str(current_crop_count)
 	bread_label.text = str(current_bread_count)
-	dialogue_label.text = citizen_hungry_msg
+	dialogue_label.text = citizen_hungry_messages[randi_range(0, 4)]
 	dad_label.text = dad_before_dungeon_msg
 
 	dialogue_panel.visible = false
@@ -103,10 +115,14 @@ func _on_player_update_crop_amount(current_crop_amount: int) -> void:
 func _on_player_update_bread_amount(current_bread_amount: int) -> void:
 	current_bread_count = current_bread_amount
 	bread_label.text = str(current_bread_count)
-	dialogue_label.text = citizen_thanks_msg
+	# dialogue_label.text = citizen_thanks_messages[randi_range(0, 4)]
 
 # show dialogue when interacting with npcs
-func _on_player_interacted_with_npc(_npc_id: int) -> void:
+func _on_player_interacted_with_npc(npc_id: int) -> void:
+	if GameManager.fed_npcs.has(npc_id):
+		dialogue_label.text = citizen_thanks_messages[randi_range(0, citizen_thanks_messages.size() - 1)]
+	else:
+		dialogue_label.text = citizen_hungry_messages[randi_range(0, citizen_hungry_messages.size() - 1)]
 	dialogue_panel.visible = true
 	GameManager.dialogue_showing = true
 

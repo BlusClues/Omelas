@@ -973,4 +973,4 @@ position = Vector2(68, 304)
 position = Vector2(154, 280)
 
 [node name="ChildTrigger" parent="." unique_id=93930885 instance=ExtResource("6_e27xj")]
-position = Vector2(1010, 267)
+position = Vector2(1040, 259)

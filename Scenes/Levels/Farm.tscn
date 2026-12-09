@@ -3134,6 +3134,9 @@ texture = ExtResource("7_xnqmo")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_3wylb")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_raosv"]
+size = Vector2(78, 129)
+
 [node name="Farm" type="Node2D" unique_id=815149309]
 
 [node name="Tilemap" type="Node2D" parent="." unique_id=1308465038]
@@ -3160,6 +3163,24 @@ unique_name_in_owner = true
 tile_map_data = PackedByteArray("AAArACEAAAAIAAEAAAAsACIAAAAIAAEAAAAtACEAAAAJAAIAAAAsACAAAAAIAAEAAAAsACEAAAAJAAIAAAAtACIAAAAJAAIAAAAtACAAAAAJAAIAAAArACIAAAAJAAIAAAAqACIAAAAHAAIAAAArACAAAAAHAAIAAAAuACIAAAAHAAIAAAAvACIAAAAHAAIAAAAvACAAAAAHAAIAAAA=")
 tile_set = SubResource("TileSet_34i27")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="Tilemap" unique_id=1725763192]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tilemap/StaticBody2D" unique_id=803909096]
+position = Vector2(-2, 546)
+shape = SubResource("RectangleShape2D_raosv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Tilemap/StaticBody2D" unique_id=834463638]
+position = Vector2(1193, 548)
+shape = SubResource("RectangleShape2D_raosv")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Tilemap/StaticBody2D" unique_id=246606013]
+position = Vector2(1116, 452)
+shape = SubResource("RectangleShape2D_raosv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Tilemap/StaticBody2D" unique_id=1569181031]
+position = Vector2(1118, 632)
+shape = SubResource("RectangleShape2D_raosv")
+
 [node name="FarmLevelManager" type="Node2D" parent="." unique_id=1786528188]
 process_mode = 3
 position = Vector2(550, 164)
@@ -3173,8 +3194,6 @@ position = Vector2(336, 464)
 
 [node name="Furnace" parent="." unique_id=742946342 instance=ExtResource("8_pkeyq")]
 position = Vector2(442, 448)
-
-[node name="Dad" parent="." unique_id=729704969 instance=ExtResource("13_3wylb")]
 
 [node name="NPC" parent="." unique_id=776438001 instance=ExtResource("9_2ot6d")]
 position = Vector2(238, 522)
@@ -3192,6 +3211,9 @@ id = 3
 position = Vector2(104, 522)
 id = 4
 
+[node name="Dad" parent="." unique_id=729704969 instance=ExtResource("13_3wylb")]
+position = Vector2(300, 464)
+
 [node name="Player" parent="." unique_id=1876608790 instance=ExtResource("1_gcic8")]
 position = Vector2(950, 165)
 
@@ -3205,3 +3227,4 @@ position = Vector2(1111, 543)
 position = Vector2(335, 500)
 
 [node name="LeaveSign" parent="." unique_id=616757464 instance=ExtResource("18_xnqmo")]
+position = Vector2(1048, 518)

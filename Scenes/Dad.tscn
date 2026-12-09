@@ -42,21 +42,19 @@ size = Vector2(33, 33.75)
 script = ExtResource("1_gogmu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1506617182]
-position = Vector2(307, 466)
 sprite_frames = SubResource("SpriteFrames_raosv")
 animation = &"idle"
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1237032723]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=210045892]
-position = Vector2(308, 462)
+position = Vector2(1, -4)
 shape = SubResource("RectangleShape2D_raosv")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=782801290]
-position = Vector2(308, 462)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1366094063]
-position = Vector2(-5.5, 6.125)
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_8u717")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
